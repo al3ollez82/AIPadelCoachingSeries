@@ -1,0 +1,9 @@
+numpy
+opencv-python-headless
+pillow
+pyyaml
+scipy
+soundfile
+kokoro-onnx
+onnxruntime
+sherpa-onnx

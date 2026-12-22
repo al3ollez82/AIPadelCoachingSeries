@@ -1,0 +1,6 @@
+# Private photos, licensed stock and model weights never go in git (see assets/README.md)
+assets/*
+!assets/README.md
+build/
+output/
+__pycache__/

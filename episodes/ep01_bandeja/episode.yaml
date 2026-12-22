@@ -1,0 +1,188 @@
+number: 1
+title: "The Perfect Bandeja"
+fps: 30
+files:
+  video: EP01SKYPADELRAIZBANDEJA.mp4
+  cover: EP01SKYPADELRAIZCOVER.jpg
+  script: EP01_SCRIPT.txt
+
+# --- Coach Ali photos -------------------------------------------------------
+# mask: cut-out made automatically on first build. feet: point that stays planted.
+photos:
+  ready:     {src: assets/coach/GJ3A5393.jpg, mask: assets/coach/m5393.png, feet: [620, 1790], grade: {tint: [1.0, 0.96, 1.0]}}
+  turn:      {src: assets/coach/GJ3A1731.jpg, mask: assets/coach/m1731.png, feet: [1250, 2480]}
+  loaded:
+    src: assets/coach/GJ3A1733.jpg
+    mask: assets/coach/m1733.png
+    feet: [1080, 2400]
+    add_polygons:            # racket the automatic cut-out missed
+      - [[660, 955], [700, 922], [760, 908], [825, 925], [872, 980], [882, 1035], [850, 1072], [760, 1097], [650, 1100], [600, 1130], [585, 1100], [635, 1050], [640, 1000]]
+  contact:   {src: assets/coach/GJ3A1600.jpg, mask: assets/coach/m1600.png, feet: [1030, 2300], ball: [737, 1200, 48]}
+  finish:    {src: assets/coach/GJ3A1667.jpg, mask: assets/coach/m1667.png, feet: [1050, 2350], grade: {tint: [0.88, 0.96, 1.12]}}
+  portrait:  {src: assets/coach/GJ3A1706.jpg, grade: {tint: [0.88, 0.96, 1.12]}}
+
+music: {src: assets/stock/a2244550459.wav, start: 100.4, gain: 0.42, duck: 0.36}
+sfx:
+  hit: {src: assets/stock/a601811057.wav, start: 0.60, duration: 0.45}
+  bounce: {src: assets/stock/a601811057.wav, start: 1.19, duration: 0.4}
+
+scenes:
+  - id: intro
+    duration: 4.0
+    narration: {at: 0.2, text: "Want to master one of the most important shots in padel?"}
+    titles:
+      - {kind: opener, at: 1.9, lines: [MASTER, THE BANDEJA], tag: EPISODE 01}
+    sfx: [{kind: whoosh, at: 0.0, gain: 0.4}, {kind: hit, at: 0.75, gain: 0.35}, {kind: whoosh, at: 1.5, gain: 0.5}, {kind: boom, at: 1.9, gain: 0.7}]
+    shots:
+      - type: footage          # licensed stock, hands and racket only
+        duration: 0.9
+        src: assets/stock/k498332513.mov
+        in: 8.0
+        speed: 0.55
+        view: [1500, 1080, 1215]
+        push: 0.12
+        grade: {saturation: 0.85, gain: 1.12, gamma: 0.9, tint: [0.92, 0.97, 1.08]}
+      - type: photo
+        photo: portrait
+        duration: 1.0
+        camera: [[1000, 1000, 1150], [960, 940, 900]]
+        transition: {kind: flash, duration: 0.2}
+      - type: photo
+        photo: loaded
+        duration: 2.1
+        depth: 0.05
+        background_blur: 10
+        camera: [[1120, 1500, 1500], [1100, 1420, 1330]]
+        transition: {kind: whip, duration: 0.3}
+
+  - id: prepare
+    duration: 8.0
+    narration: {at: 0.5, text: "The secret starts before you hit. Turn your shoulders, move into position, and prepare early."}
+    titles:
+      - {kind: step, at: 0.25, number: 1, lines: [PREPARE, EARLY]}
+    sfx: [{kind: whoosh, at: 0.0}, {kind: whoosh, at: 2.4}, {kind: whoosh, at: 5.2}]
+    shots:
+      - type: photo
+        photo: ready
+        duration: 2.4
+        depth: 0.05
+        camera: [[760, 1330, 1250], [730, 1330, 1080]]
+        transition: {kind: whip}
+        graphics:
+          - {kind: arc, at: 0.6, draw: 1.5, points: [[1300, 1000], [1000, 690], [520, 850]]}
+          - {kind: label, at: 0.8, text: READ THE LOB, pos: [540, 1240], anchor: c}
+      - type: photo
+        photo: turn
+        duration: 2.8
+        depth: 0.05
+        background_blur: 5
+        camera: [[1157, 1500, 1680], [1190, 1540, 1500]]
+        transition: {kind: whip}
+        graphics:
+          - {kind: line, at: 0.6, points: [[915, 1385], [1420, 1235]]}
+          - {kind: label, at: 0.8, text: TURN YOUR SHOULDERS, pos: [540, 1240], anchor: c}
+      - type: photo
+        photo: loaded
+        duration: 2.8
+        depth: 0.05
+        background_blur: 5
+        camera: [[1120, 1580, 1560], [1130, 1540, 1400]]
+        transition: {kind: whip}
+        graphics:
+          - {kind: label, at: 0.5, text: RACKET UP EARLY, pos: [1010, 330], anchor: r, point: [850, 960]}
+          - {kind: label, at: 1.2, text: TRACK THE BALL, pos: [930, 1010], anchor: r, point: [1600, 1345]}
+
+  - id: control
+    duration: 11.0
+    narration: {at: 0.8, text: "Focus on clean contact, controlled placement, and keeping your opponent under pressure."}
+    titles:
+      - {kind: step, at: 0.25, number: 2, lines: [CONTROL, THE SHOT]}
+    sfx: [{kind: whoosh, at: 0.0}, {kind: whoosh, at: 1.1, gain: 0.35}, {kind: boom, at: 3.0, gain: 0.5}, {kind: whoosh, at: 6.0}, {kind: hit, at: 6.7, gain: 0.8}, {kind: bounce, at: 8.3, gain: 0.45}]
+    shots:
+      - type: photo
+        photo: loaded
+        duration: 1.2
+        depth: 0.05
+        background_blur: 10
+        camera: [[930, 1200, 1050], [900, 1180, 900]]
+        transition: {kind: whip}
+      - type: photo
+        photo: contact
+        duration: 4.8
+        depth: 0.08
+        camera: [[850, 1650, 1330], [840, 1510, 1100]]
+        ball_arrival: {duration: 1.8, from: [420, -760], grow: 0.8}
+        transition: {kind: dissolve, duration: 0.25}
+        graphics:
+          - {kind: ring, at: 1.8, center: [737, 1195], radius: 78}
+          - {kind: label, at: 2.0, text: EYES ON THE BALL, pos: [930, 1240], anchor: r}
+      - type: court
+        duration: 5.0
+        eye: [[4.0, -5.5, 12.5], [5.8, -4.0, 11.0]]
+        look: [[5.0, 11.6, 0.2], [5.1, 12.4, 0.2]]
+        focal: 1620
+        ball: {at: 0.7, duration: 1.6, contact: [3.2, 6.8, 2.0], bounce: [8.2, 18.1, 0], after: [8.9, 19.8, 0.5], lift: 1.5}
+        players: [{at: [3.2, 6.6], color: paper}]
+        zones: [{at: 0.25, rect: [5.4, 17.0, 9.8, 19.8]}]
+        graphics:
+          - {kind: label, at: 0.5, text: "DEEP, PAST THE SERVICE LINE", pos: [540, 470], anchor: c}
+        transition: {kind: whip}
+
+  - id: position
+    duration: 10.0
+    narration: {at: 0.6, text: "A great bandeja isn't just about the shot. It's about maintaining your advantage at the net."}
+    titles:
+      - {kind: step, at: 0.25, number: 3, lines: [KEEP YOUR, POSITION]}
+    sfx: [{kind: whoosh, at: 0.0}, {kind: whoosh, at: 3.0}, {kind: whoosh, at: 7.2}]
+    shots:
+      - type: photo
+        photo: finish
+        duration: 3.0
+        depth: 0.06
+        camera: [[1200, 1380, 1450], [1200, 1330, 1230]]
+        transition: {kind: whip}
+        graphics:
+          - {kind: label, at: 0.7, text: FINISH ACROSS THE BODY, pos: [540, 1240], anchor: c}
+      - type: footage          # licensed stock, real rally from a drone
+        duration: 4.2
+        src: assets/stock/k873524979.mov
+        in: 1.0
+        speed: 0.8
+        view: [1690, 1120, 1330]
+        rotate: -40
+        push: 0.03
+        grade: {saturation: 0.9, gain: 0.82, gamma: 1.25, tint: [0.92, 0.97, 1.08]}
+        court:
+          metres: [[0, 6.95], [5, 6.95], [5, 0], [0, 0]]
+          pixels: [[1856, 269], [2808, 824], [1459, 2278], [435, 1331]]
+        zones: [{at: 0.9, rect: [0.4, 0.9, 4.7, 3.2]}]
+        arrows: [{at: 1.4, from: [2.6, 5.0], to: [2.6, 2.1]}]
+        graphics:
+          - {kind: label, at: 1.0, text: RECOVER TO THE NET, pos: [540, 1240], anchor: c}
+        transition: {kind: whip}
+      - type: photo
+        photo: ready
+        duration: 2.8
+        depth: 0.06
+        camera: [[740, 1400, 1300], [720, 1370, 1050]]
+        transition: {kind: whip}
+        graphics:
+          - {kind: label, at: 0.5, text: READY FOR THE NEXT BALL, pos: [540, 1240], anchor: c}
+
+  - id: brand
+    duration: 7.0
+    narration: {at: 0.5, text: "Master the technique. Control the game."}
+    titles:
+      - {kind: end, at: 3.5, tagline: TRAIN SMARTER. PLAY BETTER., cta: FOLLOW FOR EPISODE 02}
+    sfx: [{kind: whoosh, at: 0.0}, {kind: whoosh, at: 3.0, gain: 0.6}, {kind: hit, at: 3.48, gain: 0.7}, {kind: boom, at: 3.5, gain: 0.8}]
+    shots:
+      - {type: photo, photo: turn, duration: 0.8, depth: 0.03, background_blur: 5, camera: [[1190, 1500, 1500], [1180, 1480, 1430]], transition: {kind: whip}}
+      - {type: photo, photo: loaded, duration: 0.8, depth: 0.03, background_blur: 5, camera: [[1120, 1480, 1450], [1110, 1470, 1380]], transition: {kind: dissolve, duration: 0.3}}
+      - {type: photo, photo: contact, duration: 1.9, depth: 0.07, camera: [[850, 1620, 1250], [840, 1560, 1100]], ball_arrival: {duration: 0.2, from: [60, -110]}, transition: {kind: dissolve, duration: 0.2}}
+      - {type: photo, photo: portrait, duration: 3.5, camera: [[1100, 1250, 1450], [1100, 1220, 1330]], transition: {kind: dissolve, duration: 0.6}}
+
+cover:
+  photo: turn
+  camera: [1150, 1500, 1687]
+  lines: [MASTER, THE BANDEJA]
+  tag: EPISODE 01

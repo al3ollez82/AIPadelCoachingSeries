@@ -1,0 +1,24 @@
+# Temporary identity. Replace colours/fonts, and set logo to a PNG with transparency,
+# when the official Sky Padel Raiz Academy assets arrive.
+name: SKY PADEL RAIZ ACADEMY
+name_lines: [SKY PADEL RAIZ, ACADEMY]
+series: MASTER YOUR PADEL
+logo: null
+colors:
+  ink: [6, 11, 24]
+  court: [22, 92, 230]
+  ball: [214, 245, 60]
+  paper: [246, 248, 252]
+fonts:
+  display: brand/fonts/BarlowCondensed-ExtraBold.ttf
+  bold: brand/fonts/BarlowCondensed-Bold.ttf
+  text: brand/fonts/BarlowCondensed-SemiBold.ttf
+narrator:
+  engine: kokoro            # local, free, Apache-2.0 model; no voice cloning
+  voice: af_heart
+  lang: en-us
+  speed: 0.96
+  # The model mispronounces Spanish padel terms, so phonemes are corrected here.
+  lexicon:
+    bˈændɛdʒə: bændˈeɪhɑ
+    pˈeɪdəl: pˈædəl
